@@ -359,6 +359,110 @@
         .prog .fill{transition:none}
         header.nav{transition:none}
       }
+
+      /* ---------- محورا التنقّل ---------- */
+      .axis-bar{max-width:1180px;margin:1.5rem auto 0;padding:0 1.2rem}
+      .axis-switch{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap}
+      .axis-btn{background:rgba(38,26,21,.6);border:1px solid var(--wood);color:var(--beige);border-radius:999px;
+        padding:.55rem 1.5rem;font-family:var(--sans);font-size:.98rem;font-weight:600;cursor:pointer;transition:all .25s}
+      .axis-btn small{display:block;font-size:.74rem;font-weight:400;color:var(--beige);opacity:.85}
+      .axis-btn.active{background:linear-gradient(160deg,var(--amber),#A96F1D);color:#fff;border-color:var(--amber)}
+      .axis-btn.active small{color:#fff}
+      body[data-axis="schools"] main,body[data-axis="schools"] .jmap-wrap{display:none}
+
+      /* ---------- استكشف المدارس ---------- */
+      #schools{max-width:1180px;margin:0 auto;padding:2.4rem 1.2rem 0;scroll-margin-top:4.6rem}
+      #schools .sch-head{max-width:54rem}
+      #schools .sch-head h2{font-family:var(--serif);color:var(--gold);font-size:clamp(1.8rem,4.4vw,2.6rem);margin:.2rem 0 .5rem;font-weight:700;line-height:1.5}
+      #schools .sch-head p{color:var(--ivory-dim);margin:0}
+      .sch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+      @media(max-width:900px){.sch-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:600px){.sch-grid{grid-template-columns:1fr}}
+      .sch-card{text-align:start;background:var(--card);border:1px solid var(--wood);border-radius:16px;padding:1.25rem 1.35rem;cursor:pointer;
+        color:var(--ivory);font-family:var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .3s,border-color .3s;width:100%}
+      .sch-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+      .sch-card.sel{border-color:var(--amber);box-shadow:0 0 0 2px rgba(201,138,43,.3)}
+      .sch-card .era{display:inline-block;font-size:.72rem;color:var(--espresso);background:var(--gold);border-radius:999px;padding:.05rem .6rem;font-weight:700;margin-bottom:.5rem}
+      .sch-card h3{font-family:var(--serif);color:var(--gold);font-size:1.3rem;margin:0 0 .35rem;line-height:1.6}
+      .sch-card p{margin:0;color:var(--ivory-dim);font-size:.93rem;line-height:1.8}
+      .sch-card .go{display:inline-block;margin-top:.6rem;color:var(--amber);font-size:.85rem;font-weight:700}
+      .sch-detail{margin-top:1.4rem;background:linear-gradient(170deg,#33231C,#241611);border:1px solid var(--amber);border-radius:20px;padding:1.7rem 1.6rem;box-shadow:var(--shadow)}
+      .sch-detail h3{font-family:var(--serif);color:var(--gold);font-size:1.6rem;margin:0 0 .3rem}
+      .sch-detail .d-era{color:var(--beige);font-size:.9rem;margin:0 0 1.1rem}
+      .d-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      @media(max-width:700px){.d-grid{grid-template-columns:1fr}}
+      .d-item{background:rgba(38,26,21,.55);border:1px solid rgba(109,76,65,.7);border-radius:12px;padding:.95rem 1.1rem}
+      .d-item b{display:block;color:var(--amber);font-size:.82rem;font-weight:700;margin-bottom:.3rem}
+      .d-item span{color:var(--ivory-dim);font-size:.96rem;line-height:1.85}
+      .d-actions{margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+      .d-note{color:var(--beige);font-size:.88rem}
+      .later-strip{margin-top:2rem}
+      .later-strip h3{font-family:var(--serif);color:var(--gold);font-size:1.4rem;margin:0 0 .4rem}
+      .later-strip>p{color:var(--ivory-dim);margin:0 0 1rem;font-size:.97rem}
+
+      /* ---------- المقارنة التفاعلية ---------- */
+      .cmp-wrap{margin-top:2.6rem}
+      .cmp-wrap>h3{font-family:var(--serif);color:var(--gold);font-size:1.5rem;margin:0 0 .4rem}
+      .cmp-wrap>p{color:var(--ivory-dim);margin:0;font-size:.97rem}
+      .cmp-sels{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.1rem;align-items:end}
+      .cmp-sels label{font-size:.85rem;color:var(--beige);display:block;margin-bottom:.3rem;font-weight:600}
+      .cmp-sels select{background:var(--espresso-2);color:var(--ivory);border:1px solid var(--wood);border-radius:10px;
+        padding:.55rem .9rem;font-family:var(--sans);font-size:.97rem;min-width:220px;min-height:2.6rem}
+      .cmp-sels select:focus{border-color:var(--amber);outline:none}
+      .cmp-hide{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+      .cmp-hide .mini-btn{--acc:var(--amber)}
+      .cmp-tbl td .cv{transition:opacity .3s}
+      .cmp-tbl.masked-a td[data-c="a"] .cv,.cmp-tbl.masked-b td[data-c="b"] .cv{opacity:0}
+      @media(max-width:820px){.cmp-tbl td[data-c]::before{content:attr(data-l)}}
+
+      /* ---------- مناطق المحطة وفهرسها ---------- */
+      .zone-tag{display:inline-block;font-size:.74rem;font-weight:700;color:var(--espresso);background:var(--amber);border-radius:4px;padding:.12rem .65rem;margin-bottom:.6rem}
+      .st-pos{color:var(--beige);font-size:.88rem;margin:.55rem 0 0}
+      .st-pos b{color:var(--amber)}
+      .st-index{position:sticky;top:4.3rem;z-index:6;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;
+        background:rgba(29,19,14,.94);border:1px solid var(--line);border-radius:14px;padding:.45rem .6rem;margin-top:1.3rem;backdrop-filter:blur(8px)}
+      .st-index .ix-t{font-size:.78rem;color:var(--amber);font-weight:700;margin-inline-end:.2rem}
+      .st-index a{font-size:.82rem;color:var(--beige);text-decoration:none;border:1px solid var(--wood);border-radius:999px;padding:.22rem .8rem;transition:all .25s}
+      .st-index a:hover{color:var(--amber);border-color:var(--amber)}
+      .station.locked .st-index{display:none}
+      .zone-head{display:flex;align-items:center;gap:.85rem;margin:2.4rem 0 .6rem;color:var(--amber);
+        font-family:var(--serif);font-weight:700;font-size:1.22rem}
+      .zone-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+      .zone-head .zn{font-family:var(--sans);font-size:.72rem;font-weight:700;color:var(--espresso);background:var(--gold);border-radius:4px;padding:.12rem .55rem;flex:none}
+      .station.locked .zone-gate{display:none}
+      .memorize{background:rgba(201,138,43,.08);border:1px solid var(--amber);border-radius:16px;padding:1.2rem 1.4rem}
+      .memorize ul{margin:0;padding-inline-start:1.2rem;color:var(--ivory-dim);font-size:.97rem}
+      .memorize li{margin:.35rem 0}
+      .memorize li::marker{color:var(--amber)}
+      .memorize li b{color:var(--gold)}
+
+      /* ---------- تجارب المفاهيم ---------- */
+      .lab{background:linear-gradient(165deg,#43302A,#2A1B13);border:1.5px solid var(--gold);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:var(--shadow)}
+      .lab h4{font-family:var(--serif);color:var(--gold);font-size:1.3rem;margin:0 0 .35rem}
+      .lab .lab-cap{color:var(--beige);font-size:.92rem;margin:0 0 1rem}
+      .lab-btns{display:flex;gap:.55rem;flex-wrap:wrap}
+      .lab-btn{background:rgba(38,26,21,.65);border:1px solid var(--wood);color:var(--ivory);border-radius:10px;
+        padding:.55rem 1.1rem;font-family:var(--sans);font-size:.97rem;font-weight:600;cursor:pointer;transition:all .25s;line-height:1.6}
+      .lab-btn:hover{border-color:var(--amber)}
+      .lab-btn.on{background:rgba(201,138,43,.25);border-color:var(--amber);color:#fff}
+      .lab-btn .lat{color:var(--gold)}
+      .lab-out{margin-top:1.1rem;border-top:1px dashed rgba(201,154,91,.35);padding-top:.9rem;color:var(--ivory-dim);font-size:.99rem;min-height:2.2em}
+      .lab-out b{color:var(--amber)}
+      .lab-out .big{font-family:var(--serif);font-size:1.25rem;color:var(--ivory)}
+      .sign-halves{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+      @media(max-width:600px){.sign-halves{grid-template-columns:1fr}}
+      .sign-half{text-align:center;background:rgba(38,26,21,.65);border:1.5px solid var(--wood);border-radius:14px;padding:1.1rem;cursor:pointer;color:var(--ivory);font-family:var(--sans);transition:all .25s;width:100%}
+      .sign-half .sh-t{font-family:var(--serif);font-size:1.35rem;color:var(--gold);font-weight:700;display:block}
+      .sign-half .sh-s{color:var(--beige);font-size:.9rem;display:block;margin-top:.2rem}
+      .sign-half.lit{border-color:var(--amber);background:rgba(201,138,43,.16);box-shadow:0 0 0 2px rgba(201,138,43,.25)}
+
+
+      .curiosity .story{margin:0}
+      @media(max-width:640px){
+        .nav-in{flex-wrap:wrap;row-gap:.25rem}
+        .prog{flex-wrap:wrap;row-gap:.25rem}
+        .prog a.maplink{padding:.2rem .6rem;font-size:.78rem}
+      }
     </style>
   </head>
   <body>
@@ -372,6 +476,7 @@
           <span class="lbl" id="progLbl">تقدّم الرحلة: ٠٪</span>
           <div class="bar" aria-hidden="true"><div class="fill" id="progFill"></div></div>
           <a class="maplink" href="#jmap">خريطة الرحلة</a>
+          <a class="maplink" href="#schools" id="navSchools">استكشف المدارس</a>
         </div>
       </div>
     </header>
@@ -390,6 +495,14 @@
       </div>
     </div>
 
+    <!-- ================= محورا التنقّل ================= -->
+    <div class="axis-bar">
+      <div class="axis-switch" role="group" aria-label="محورا التنقل في الموقع">
+        <button type="button" class="axis-btn active" data-axis-btn="journey">المحور التاريخي · الرحلة<small>عشر محطات بترتيبها الزمني، وبوابات بينها</small></button>
+        <button type="button" class="axis-btn" data-axis-btn="schools">استكشف المدارس<small>منظور أفقي: ادخل أي مدرسة، وقارن بين مدرستين</small></button>
+      </div>
+    </div>
+
     <!-- ================= خريطة الرحلة ================= -->
     <div class="jmap-wrap" id="jmap">
       <div class="jmap-box">
@@ -399,6 +512,44 @@
         <ol class="jmap" id="jmapList"></ol>
       </div>
     </div>
+
+    <!-- ================= المحور الأفقي: استكشف المدارس ================= -->
+    <section id="schools" hidden>
+      <div class="sch-head">
+        <span class="zone-tag">المحور الأفقي · منظور المدارس</span>
+        <h2>استكشف المدارس</h2>
+        <p>المحتوى نفسه، من باب آخر: بدل عبور التاريخ محطةً محطة، ادخل إلى أي مدرسة مباشرة — نشأتها وروّادها ومرتكز علميتها وتصوّرها للغة ومنهجها وغايتها وعلاقاتها بغيرها — ثم قارن بين مدرستين جنبًا إلى جنب واختبر نفسك. كل ما هنا مأخوذ من محطات الرحلة نفسها، المستندة إلى مصدرَي المقرر.</p>
+      </div>
+      <div class="sch-grid" id="schGrid"></div>
+      <div class="sch-detail" id="schDetail" hidden></div>
+
+      <div class="later-strip">
+        <h3>مدارس لاحقة داخل الاتجاهين</h3>
+        <p>تفرّعت عن النصفين الوصفي والتوليدي مدارس ردّت على ما أهمله الكبار — وتفصيلها في المحطة التاسعة من الرحلة:</p>
+        <div class="grid g3" style="margin-top:0">
+          <div class="card"><span class="tag">داخل الاتجاه الوصفي</span><h4>المدرسة التداولية</h4><p>العناية بدراسة اللغة في ضوء استعمالها: الكلام فعل في موقف، لا صيغ مجردة.</p></div>
+          <div class="card"><span class="tag">داخل الاتجاه الوصفي</span><h4>المدرسة النصية</h4><p>العناية بدراسة النص وحدة واحدة؛ فلا تُدرس الكلمة معزولة عن سياقها.</p></div>
+          <div class="card"><span class="tag">من رحم التوليدية</span><h4>المدرسة الإدراكية</h4><p>نشأت من داخل الاتجاه التوليدي نفسه، أسّسها تلامذة تشومسكي: لايكوف وجونسون.</p></div>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <h3>قارن بين مدرستين</h3>
+        <p>اختر مدرستين لتراهما جنبًا إلى جنب في أوجه المقارنة الخمسة، ثم أخفِ عمود إحداهما وحاول تذكّر قيمه قبل كشفها — اختبار ذات سريع قبل الامتحان.</p>
+        <div class="cmp-sels">
+          <div><label for="cmpA">المدرسة الأولى</label><select id="cmpA"></select></div>
+          <div><label for="cmpB">المدرسة الثانية</label><select id="cmpB"></select></div>
+        </div>
+        <div class="cmp-hide">
+          <button type="button" class="mini-btn" id="cmpHideA">أخفِ عمود المدرسة الأولى واختبرني</button>
+          <button type="button" class="mini-btn" id="cmpHideB">أخفِ عمود المدرسة الثانية واختبرني</button>
+        </div>
+        <div class="tbl-wrap cmp-tbl" id="cmpTblWrap"><table class="cmp-tbl" id="cmpTable">
+          <thead><tr><th>وجه المقارنة</th><th id="cmpHeadA"></th><th id="cmpHeadB"></th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table></div>
+      </div>
+    </section>
 
     <main>
       <div class="stations">
@@ -1892,5 +2043,492 @@
         })();
       })();
     </script>
+    <script>
+      (function(){
+        "use strict";
+        var AR = "٠١٢٣٤٥٦٧٨٩";
+        function ar(n){ return String(n).replace(/\d/g, function(d){ return AR[+d]; }); }
+
+        var STN = ["سؤال العلمية","النماذج المعرفية الستة","الدرس قبل العلمي","التاريخية والمقارنة","سوسير والبنيوية","الوظيفية · براغ","بلومفيلد","تشومسكي والتوليدية","النصفان والمدارس اللاحقة","محطة الوصول"];
+
+        /* ---------- حالة المحورين (تُحفظ في المتصفح كحفظ التقدّم) ---------- */
+        var AX_KEY = "lingJourneyAxisV1";
+        var axState = { axis:"journey", school:null, cmpA:"saussure", cmpB:"chomsky" };
+        try {
+          var axSaved = JSON.parse(localStorage.getItem(AX_KEY) || "null");
+          if (axSaved) {
+            if (axSaved.axis === "schools" || axSaved.axis === "journey") axState.axis = axSaved.axis;
+            if (axSaved.school) axState.school = axSaved.school;
+            if (axSaved.cmpA) axState.cmpA = axSaved.cmpA;
+            if (axSaved.cmpB) axState.cmpB = axSaved.cmpB;
+          }
+        } catch (e) {}
+        function saveAxis(){
+          try { localStorage.setItem(AX_KEY, JSON.stringify(axState)); } catch (e) {}
+        }
+        function currentUnlocked(){
+          try {
+            var s = JSON.parse(localStorage.getItem("lingJourneyV4") || "null");
+            if (s && s.u >= 1 && s.u <= 10) return s.u;
+          } catch (e) {}
+          return 1;
+        }
+
+        /* ---------- بيانات المدارس: كلها من محتوى المحطات المستند للمصدرين ---------- */
+        var SCHOOLS = [
+          { id:"pre", name:"الدرس قبل العلمي", era:"اليونان – القرن ١٧", station:3,
+            card:"درس معياري حكمه المنطق الأرسطي واللاهوت المسيحي، بلا موضوع مستقل.",
+            origin:"من اليونان إلى القرن السابع عشر؛ حكم دراسةَ اللغة إطاران: المنطق الأرسطي (اللغة تعبير عن الفكر) واللاهوت المسيحي (اللغة منحة إلهية).",
+            figures:"المودستاي في القرنين ١٣–١٤، ونحاة بور-روايال، ولاوث (1762) في الإنجليزية.",
+            nature:"ثلاثة تصورات: تعبير عن الفكر وأداة للمنطق، ومنحة إلهية، ووسيلة لتفسير الكتاب المقدس.",
+            subject:"اللغة الأدبية المكتوبة — هوميروس وشكسبير وفرجيل والإنجيل.",
+            anchor:"لم يُحدَّد — لا موضوع مستقل؛ الدرس تابع للمنطق واللاهوت والتعليم والفيلولوجيا.",
+            method:"معياري: يضع قواعد الصواب والخطأ ويطلب التزامها، ويقدّم المكتوب على المنطوق.",
+            goal:"الصواب والتعليم: تعليم اللغة الصحيحة وقراءة النصوص الكلاسيكية والمقدسة.",
+            relations:"قامت اللسانيات الحديثة كلها على نقيضه: الدرس الوصفي الذي يصف الاستعمال كما هو دون حكم عليه." },
+          { id:"comp", name:"اللسانيات التاريخية المقارنة", era:"القرن التاسع عشر", station:4,
+            card:"دراسة تطور اللغات وعلاقات القرابة بينها، ومرتكز علميتها هو المنهج.",
+            origin:"شرارتها إعلان وليم جونز (1786) قرابةَ السنسكريتية باليونانية واللاتينية قرابةً أقوى من أن تكون مصادفة، في مناخ الرومانسية والعناية بالتاريخ القومي.",
+            figures:"وليم جونز، فرانز بوب (1816)، راسموس راسك (1818)، ياكوب غريم (1819)، أوغست شلايخر.",
+            nature:"ظاهرة طبيعية: قال شلايخر إن اللغات كائنات طبيعية لا تخضع لإرادة الناس، تنشأ وتنمو وتشيخ وتموت.",
+            subject:"لم يُحدَّد موضوع خاص؛ المادة نصوص اللغات القديمة المكتوبة، لأن الأقدم أقرب إلى الأصل.",
+            anchor:"المنهج — المنهج المقارن التاريخي بخطواته الأربع.",
+            method:"استقرائي تاريخي مقارن: جمع المتناظرات، فالمطابقة الصوتية، فإعادة بناء الصيغة الأصلية (وتُكتب بنجمة *)، فتحديد القرابة.",
+            goal:"القرابة والأصل المشترك: إثبات انحدار اللغات من لغة أم واحدة وإعادة بنائها.",
+            relations:"نموذجها علوم الحياة والتشريح المقارن؛ انتقد النحاة الجدد صورتها الشجرية، وخرج سوسير من قلب بيئتها في لايبزغ، ونقدتها نظرية الموجة لشميت (1872) من الداخل." },
+          { id:"neo", name:"النحاة الجدد", era:"لايبزغ · 1878", station:4,
+            card:"المنهج التاريخي نفسه، لكن بقوانين صوتية مطّردة لا تستثني — والاستثناء عنده له قانون.",
+            origin:"في لايبزغ من سبعينيات القرن التاسع عشر؛ بيانهم مقدمة أوستوهف وبروغمان (1878) المعلنة اطّراد القوانين الصوتية، في مناخ وضعي ونموذج الفيزياء النيوتنية.",
+            figures:"بروغمان، أوستوهف، لسكين، هرمان بول، وكارل فيرنر صاحب قانون فيرنر (1875).",
+            nature:"ظاهرة نفسية فيزيائية: قال هرمان بول (1880) إن اللغة لا توجد حقًّا إلا في أفراد المتكلمين، و«اللغة» ككيان واحد تجريد.",
+            subject:"لم يُحدَّد موضوع خاص؛ مادتهم نصوص قديمة، ورجعوا أيضًا إلى اللغة الحية ولهجاتها للتحقق من القوانين.",
+            anchor:"اطراد القانون الصوتي: كل تغيّر صوتي يجري بلا استثناء في الشروط نفسها.",
+            method:"استقرائي تاريخي بقوانين مطّردة؛ وما خالف القانون يُفسَّر بقانون صوتي آخر، أو بالقياس، أو بالاقتراض.",
+            goal:"قوانين صوتية وآلية التغيّر: تفسير التغيّر اللغوي تفسيرًا قانونيًا لا يترك شذوذًا بلا علة.",
+            relations:"لم يرفضوا المقارنة بل أتقنوها وانتقدوا صورتها الشجرية؛ وفي مدرستهم تكوّن سوسير (1876–1878) وبلومفيلد (1913–1914) على السواء." },
+          { id:"saussure", name:"سوسير · البنيوية", era:"1916", station:5,
+            card:"العلمية تبدأ من تحديد الموضوع: نظام اللسان، يُدرس ذاته ولذاته.",
+            origin:"مطلع القرن العشرين في جنيف؛ «محاضرات في اللسانيات العامة» (1916) جمعها تلميذاه بالي وسيشهاي من تدوين الطلبة بعد وفاته، في سياق صعود العلوم الإنسانية.",
+            figures:"فرديناند دي سوسير (1857–1913) — مؤسس اللسانيات الحديثة.",
+            nature:"نظام اجتماعي: اللسان حقيقة اجتماعية خارجة عن الفرد، جماعية، قاهرة له؛ وقيمة كل وحدة من علاقاتها بغيرها — «ليس في اللغة إلا فروق».",
+            subject:"نظام اللسان، لا الأصوات المعزولة ولا تاريخ الكلمات.",
+            anchor:"تحديد الموضوع والمنهج التزامني — «وجهة النظر تخلق الموضوع».",
+            method:"استقرائي تزامني: وصف حالة النظام في لحظة واحدة، مع الفصل بين التزامن والتعاقب وتقديم التزامن.",
+            goal:"دراسة النظام ذاته ولذاته: الوصف لا التفسير.",
+            relations:"نموذجه علم الاجتماع عند دوركايم؛ ورثته حلقة براغ وصحّحته بإضافة الوظيفة؛ ويلتقي مع بلومفيلد في اجتماعية اللغة والوصف ويفترق عنه في موضع المعنى: الذهن عنده، والموقف عند بلومفيلد." },
+          { id:"prague", name:"الوظيفية · حلقة براغ", era:"1926", station:6,
+            card:"بنيوية وظيفية: النظام تحدّده وظائفه، وغاية الدرس التفسير بالوظيفة لا الاكتفاء بالوصف.",
+            origin:"براغ 1926؛ صيغتها في مؤتمر لاهاي (1928): اللغة نظام وظيفي غائي. وُلدت من داخل البنيوية: وريثة سوسير ومصحّحته.",
+            figures:"ماثيسيوس (المؤسس)، تروبتسكوي، ياكبسون، كارسيفسكي.",
+            nature:"نظام وظيفي غائي: اللغة أداة تؤدي وظيفة تواصلية أساسًا وضمنها وظائف أخرى، والوظيفة تحكم النظام نفسه.",
+            subject:"النظام ووظائفه — لم يختلفوا عن سوسير في عدّ الموضوع هو النظام.",
+            anchor:"التفسير بالوظيفة: لماذا هذا الشكل لا غيره؟ لأنه يؤدي وظيفة.",
+            method:"استقرائي تزامني، يربط التزامن بالتعاقب ولا يفصل بينهما فصل سوسير.",
+            goal:"لماذا اللغة هكذا؟ — تجاوز الوصف إلى التفسير بالوظيفة.",
+            relations:"سوسيرية الأساس (النظام والقيمة والتقابل)؛ روافدها الشكلانية الروسية ومدرسة لندن (مالينوفسكي: معنى الكلمة سياق الموقف، ثم فيرث وهاليداي)، وامتدادها عند مارتينيه ووظيفية السبعينيات ردًّا على التوليدية." },
+          { id:"bloomfield", name:"بلومفيلد · البنيوية الأمريكية", era:"1933", station:7,
+            card:"اللغة سلوك يُرصد: مجموع الملفوظات الممكنة في جماعة كلامية، والمعنى هو الموقف والاستجابة.",
+            origin:"أمريكا؛ كتابه «اللغة» (1933) إعادة نظر في كتابه الأول (1914). سياقه الأنثروبولوجيا مع بواس (1911) والسلوكية عند واطسون والوضعية المنطقية، ولغات الهنود الحمر بلا كتابة ولا تاريخ مدوّن.",
+            figures:"ليونارد بلومفيلد (1887–1949)؛ وكثير من صرامة «إجراءات الكشف» من عمل أتباعه: هاريس وبلوك وهوكيت.",
+            nature:"سلوك جماعي مرصود يُفسَّر بمثيرات واستجابات يمكن ملاحظتها (الآلية)؛ لا مكان عنده لمفاهيم ذهنية لا تُرصد.",
+            subject:"سلوك جماعة كلامية: اللغة الحية المنطوقة من نصوص مسجلة من متكلمين أصليين (المخبِرين).",
+            anchor:"الموضوع — سلوك كلامي قابل للملاحظة والوصف الموضوعي الصارم.",
+            method:"استقرائي تزامني، بإجراءات دقيقة للوصف الصوتي والتركيبي والمعجمي، وبأداة التوزيع.",
+            goal:"وصف موضوعي صارم لكل لغة بمقولاتها الخاصة، لا بمقولات اللاتينية.",
+            relations:"وارث للاثنين: أخذ من النحاة الجدد انتظام التغيّر الصوتي، ورحّب باجتماعية اللغة عند سوسير (مراجعته 1924) لكنه صاغ الإرث بلغة سلوكية؛ وانقلب عليه تشومسكي — تلميذ تلميذه هاريس — بنقد السلوكية (1959)." },
+          { id:"chomsky", name:"تشومسكي · التوليدية", era:"1957", station:8,
+            card:"اللغة ملكة فطرية في الذهن: موضوع العلم هو الكفاءة، وغايته التفسير لا الوصف.",
+            origin:"من 1957 مع «البنى التركيبية»؛ سياقه الثورة المعرفية التي أعادت دراسة العقل بعد إقصاء السلوكية له، والحاسوب والمنطق الرياضي ونظرية الحوسبة.",
+            figures:"نعوم تشومسكي (وُلد 1928)، تلميذ زليغ هاريس البنيوي الذي خرج من مدرسته ثم انقلب عليها.",
+            nature:"ملكة فطرية بيولوجية: الطفل يولد مزوّدًا بجهاز اكتساب اللغة وبمبادئ مشتركة بين البشر هي النحو الكلي.",
+            subject:"المعرفة اللغوية الضمنية (الكفاءة)، لا السلوك الظاهر (الأداء)؛ والمادة حدس المتكلم المثالي.",
+            anchor:"الموضوع — نقل مرتكز العلمية إلى القدرة اللغوية الكامنة، والهدف إلى التفسير بدل الوصف.",
+            method:"استنباطي صوري: فرضية (قواعد) تُستنتج منها جمل وتُختبر بحدس المتكلم وتُعدَّل عند ورود مثال مضاد.",
+            goal:"تفسير اكتساب اللغة وإنتاجها: كيف يفهم الإنسان وينتج جملًا لم يسمعها قط (الإبداعية).",
+            relations:"خرج من داخل البنيوية الأمريكية وانقلب عليها بمراجعة سكينر (1959)؛ واستعاد ديكارت وهمبولت؛ وانتقدته الوظيفية والتداولية والاجتماعية لإخراج الاستعمال من موضوع العلم، ونشأت الإدراكية من رحم توليديته على يد تلامذته." }
+        ];
+        function schoolById(id){
+          for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].id === id) return SCHOOLS[i];
+          return SCHOOLS[0];
+        }
+
+        /* ---------- التبديل بين المحورين ---------- */
+        var schoolsSec = document.getElementById("schools");
+        var axisBtns = document.querySelectorAll("[data-axis-btn]");
+        function setAxis(axis, scroll){
+          axState.axis = axis;
+          document.body.setAttribute("data-axis", axis);
+          if (schoolsSec) schoolsSec.hidden = axis !== "schools";
+          axisBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-axis-btn") === axis); });
+          saveAxis();
+          if (scroll) {
+            var target = axis === "schools" ? schoolsSec : document.getElementById("jmap");
+            if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+          }
+        }
+        axisBtns.forEach(function(b){
+          b.addEventListener("click", function(){ setAxis(b.getAttribute("data-axis-btn"), true); });
+        });
+        var navSchools = document.getElementById("navSchools");
+        if (navSchools) navSchools.addEventListener("click", function(ev){
+          ev.preventDefault();
+          setAxis("schools", true);
+        });
+
+        function goStation(n){
+          setAxis("journey", false);
+          var el = document.getElementById("st" + n);
+          if (el) setTimeout(function(){ el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+        }
+
+        /* ---------- شبكة المدارس وبطاقة التفصيل ---------- */
+        var schGrid = document.getElementById("schGrid");
+        var schDetail = document.getElementById("schDetail");
+        function dItem(label, val){
+          return '<div class="d-item"><b>' + label + '</b><span>' + val + '</span></div>';
+        }
+        function renderDetail(id){
+          var s = schoolById(id);
+          axState.school = id;
+          saveAxis();
+          if (schGrid) schGrid.querySelectorAll(".sch-card").forEach(function(c){
+            c.classList.toggle("sel", c.getAttribute("data-school") === id);
+          });
+          if (!schDetail) return;
+          var un = currentUnlocked();
+          var open = s.station <= un;
+          schDetail.hidden = false;
+          schDetail.innerHTML =
+            '<h3>' + s.name + '</h3>' +
+            '<p class="d-era">' + s.era + ' · محطتها في الرحلة التاريخية: المحطة ' + ar(s.station) + ' — «' + STN[s.station - 1] + '»</p>' +
+            '<div class="d-grid">' +
+              dItem("نشأتها التاريخية", s.origin) +
+              dItem("أهم روّادها", s.figures) +
+              dItem("مرتكز العلمية عندها", s.anchor) +
+              dItem("تصوّرها لطبيعة اللغة", s.nature) +
+              dItem("موضوع الدراسة", s.subject) +
+              dItem("منهجها", s.method) +
+              dItem("غايتها", s.goal) +
+              dItem("علاقاتها بالمدارس الأخرى", s.relations) +
+            '</div>' +
+            '<div class="d-actions"><button type="button" class="next-btn" data-gost="' + s.station + '">اذهب إلى محطتها في الرحلة: المحطة ' + ar(s.station) + '</button>' +
+            (open ? '' : '<span class="d-note">المحطة مقفلة بعد — تُفتح باجتياز بوابة المحطة التي قبلها، كسائر محطات الرحلة.</span>') +
+            '</div>';
+          var gb = schDetail.querySelector("[data-gost]");
+          if (gb) gb.addEventListener("click", function(){ goStation(s.station); });
+        }
+        if (schGrid) {
+          SCHOOLS.forEach(function(s){
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sch-card";
+            btn.setAttribute("data-school", s.id);
+            btn.innerHTML = '<span class="era">' + s.era + '</span><h3>' + s.name + '</h3><p>' + s.card + '</p>' +
+              '<span class="go">اعرض بطاقة المدرسة ←</span>';
+            btn.addEventListener("click", function(){
+              renderDetail(s.id);
+              schDetail.scrollIntoView({ behavior:"smooth", block:"nearest" });
+            });
+            schGrid.appendChild(btn);
+          });
+        }
+
+        /* ---------- المقارنة التفاعلية ---------- */
+        var CMP_ROWS = [
+          ["طبيعة اللغة", "nature"],
+          ["موضوع الدراسة", "subject"],
+          ["الغاية", "goal"],
+          ["المنهج", "method"],
+          ["مرتكز العلمية", "anchor"]
+        ];
+        var cmpA = document.getElementById("cmpA");
+        var cmpB = document.getElementById("cmpB");
+        function fillSelect(sel, val){
+          if (!sel) return;
+          sel.innerHTML = "";
+          SCHOOLS.forEach(function(s){
+            var o = document.createElement("option");
+            o.value = s.id;
+            o.textContent = s.name;
+            sel.appendChild(o);
+          });
+          sel.value = val;
+        }
+        function renderCompare(){
+          var a = schoolById(axState.cmpA), b = schoolById(axState.cmpB);
+          var hA = document.getElementById("cmpHeadA"), hB = document.getElementById("cmpHeadB");
+          var body = document.getElementById("cmpBody");
+          if (hA) hA.textContent = a.name;
+          if (hB) hB.textContent = b.name;
+          if (body) {
+            body.innerHTML = CMP_ROWS.map(function(r){
+              return '<tr><td class="sch">' + r[0] + '</td>' +
+                '<td data-c="a" data-l="' + a.name + '"><span class="cv">' + a[r[1]] + '</span></td>' +
+                '<td data-c="b" data-l="' + b.name + '"><span class="cv">' + b[r[1]] + '</span></td></tr>';
+            }).join("");
+          }
+        }
+        fillSelect(cmpA, axState.cmpA);
+        fillSelect(cmpB, axState.cmpB);
+        if (cmpA) cmpA.addEventListener("change", function(){ axState.cmpA = cmpA.value; saveAxis(); renderCompare(); });
+        if (cmpB) cmpB.addEventListener("change", function(){ axState.cmpB = cmpB.value; saveAxis(); renderCompare(); });
+        renderCompare();
+        var cmpWrapEl = document.getElementById("cmpTable");
+        function bindHide(btnId, cls, label){
+          var btn = document.getElementById(btnId);
+          if (!btn || !cmpWrapEl) return;
+          btn.addEventListener("click", function(){
+            var on = cmpWrapEl.classList.toggle(cls);
+            btn.textContent = on ? "اكشف العمود" : label;
+          });
+        }
+        bindHide("cmpHideA", "masked-a", "أخفِ عمود المدرسة الأولى واختبرني");
+        bindHide("cmpHideB", "masked-b", "أخفِ عمود المدرسة الثانية واختبرني");
+
+        if (axState.school) renderDetail(axState.school);
+        setAxis(axState.axis, false);
+
+        /* ---------- مناطق المحطات وفهرسها ---------- */
+        var MEMORIZE = {
+          1: ["<b>العلموية</b> عند باومر: هيمنة نموذج العلوم الطبيعية معيارًا للعلمية في كل مجال.",
+              "<b>مرتكزات العلمية الثلاثة:</b> الموضوع (ماذا ندرس؟) والمنهج (كيف ندرسه؟) والغاية (لماذا ندرسه؟).",
+              "بيكون — «الأورغانون الجديد» (1620): المنهج الاستقرائي التجريبي · نيوتن (1687): قوانين كلية رياضية · داروين — «أصل الأنواع» (1859).",
+              "<b>مصادر المعرفة المتنافسة:</b> العقلانية (ديكارت)، التجريبية (بيكون ولوك وهيوم)، الوضعية (كونت)."],
+          2: ["<b>النموذج المعرفي</b> (paradigm) عند توماس كون: إنجازات معترف بها تمثل نماذج للمشكلات والحلول لجماعة الباحثين في عصر بعينه.",
+              "<b>النماذج الستة:</b> الفيزيائي، البيولوجي، التاريخي، النفسي، الاجتماعي، الرياضي.",
+              "أمثلة تحفظها: القوانين الصوتية (فيزيائي) · شليجل وشلايخر (بيولوجي) · هرمان بول (تاريخي) · دوركايم وسوسير (اجتماعي) · تشومسكي (رياضي)."],
+          3: ["<b>التصورات الثلاثة للغة:</b> تعبير عن الفكر، منحة إلهية، وسيلة لتفسير الكتاب المقدس.",
+              "<b>المعياري</b> يضع قواعد الصواب والخطأ ويطلب التزامها · <b>الوصفي</b> يصف الاستعمال كما هو — وهو أساس العلم الحديث.",
+              "لم يكن علمًا مستقلًا لخمسة أسباب، أولها: لا موضوع مستقل، ومنهج معياري لا وصفي.",
+              "مثال النفي المزدوج: حرّمه لاوث (1762) باسم المنطق، وبقي حيًّا في الاستعمال واللهجات."],
+          4: ["وليم جونز (1786): قرابة السنسكريتية باليونانية واللاتينية · بوب (1816)، راسك (1818)، غريم (1819) · شلايخر وشجرة اللغات.",
+              "<b>خطوات المنهج المقارن الأربع:</b> جمع المتناظرات، المطابقة الصوتية، إعادة البناء (بنجمة *)، تحديد القرابة.",
+              "المطابقة الأشهر: <span class='lat'>p ↔ f</span> في <span class='lat'>pater / father</span>.",
+              "<b>قانون فيرنر</b> (1875): الاستثناء من غريم يفسّره موضع النبر · مصادر الاستثناء الظاهر: قانون آخر، القياس، الاقتراض · بيان النحاة الجدد (1878)."],
+          5: ["سوسير (1857–1913) · «المحاضرات» (1916) جمعها بالي وسيشهاي من تدوين الطلبة · تكوّن في لايبزغ (1876–1878).",
+              "<b>الموضوع:</b> نظام اللسان · «وجهة النظر تخلق الموضوع».",
+              "<b>الثنائيات:</b> اللسان/الكلام، الدال/المدلول، التزامن/التعاقب، العلاقات التركيبية/الاستبدالية.",
+              "<b>الاعتباطية:</b> لا رابط طبيعي بين الدال والمدلول · <b>القيمة:</b> «ليس في اللغة إلا فروق بلا حدود إيجابية»."],
+          6: ["حلقة براغ (1926) أسّسها ماثيسيوس، وانضم إليها تروبتسكوي وياكبسون · لاهاي (1928): «اللغة نظام وظيفي غائي».",
+              "<b>مرتكزهم:</b> وافقوا سوسير في الموضوع (النظام) وأضافوا إلى الغاية التفسيرَ بالوظيفة.",
+              "وظائف بوهلر (1934): التمثيل، التعبير، النداء · وظائف ياكبسون الست (1960) لكل عنصر اتصال وظيفة.",
+              "<b>المنظور الوظيفي للجملة:</b> ترتيب العناصر يتبع الوظيفة التواصلية وما يتصدّر الجملة."],
+          7: ["بلومفيلد (1887–1949) · «اللغة» (1933) إعادة نظر في كتابه الأول (1914) · اللغة عنده (1926) «مجموع الملفوظات الممكنة في جماعة كلامية».",
+              "قصة جاك وجيل: <span class='lat'>S → r … s → R</span> — الكلام بديل عن الفعل، وبه يقوم تقسيم العمل.",
+              "<b>وحدات التحليل:</b> الفونيم، المورفيم، المكونات المباشرة، وأداة الوصف: التوزيع.",
+              "<b>المعنى</b> عنده: الموقف والاستجابة (السيميم) — واعترف بأن تحديده علميًا نقطة ضعف دراسة اللغة."],
+          8: ["تشومسكي (وُلد 1928) · «البنى التركيبية» (1957) · مراجعة سكينر (1959) · «جوانب نظرية التركيب» (1965).",
+              "<b>الكفاءة</b> موضوع العلم، و<b>الأداء</b> استعمال فعلي لا يُبنى عليه النحو · <b>البنية العميقة</b> تحمل العلاقات المعنوية، و<b>السطحية</b> ما نراه ونسمعه، ويربطهما التحويل.",
+              "<b>النحو الكلي</b> مبادئ فطرية مشتركة · حجة <b>فقر المثير</b> · <b>الإبداعية</b>: جمل جديدة لم تُسمع قط · <b>التكرار</b>: جملة داخل جملة بلا نهاية.",
+              "<b>المنهج:</b> استنباطي صوري · <b>الغاية:</b> التفسير لا الوصف."],
+          9: ["<b>نصفا القرن العشرين:</b> وصفي مع سوسير، وتوليدي مع تشومسكي (1957) هدفه كشف الكليات الفطرية.",
+              "<b>ركيزتا النصف الوصفي:</b> اللغة نظام/نسق، وتُدرس في ذاتها ولذاتها.",
+              "داخل الوصفي: الوظيفية (اللغة في ضوء وظيفتها)، التداولية (في ضوء استعمالها)، النصية (النص وحدة واحدة) · ومن رحم التوليدية: الإدراكية (لايكوف وجونسون)."],
+          10: ["<b>مرتكزات العلمية في جدول الخاتمة:</b> المقارنة — المنهج · النحاة الجدد — اطراد القانون · سوسير — تحديد الموضوع · براغ — التفسير بالوظيفة · بلومفيلد وتشومسكي — الموضوع.",
+              "منهج تشومسكي وحده <b>استنباطي صوري</b>، ومناهج من قبله استقرائية.",
+              "راجع مسرد المصطلحات كاملًا قبل أي اختبار: من العلموية والنموذج الإرشادي إلى الكفاءة والتكرار."]
+        };
+
+        function zoneHead(id, num, text, extraCls){
+          var d = document.createElement("div");
+          d.className = "zone-head" + (extraCls ? " " + extraCls : "");
+          if (id) d.id = id;
+          d.innerHTML = '<span class="zn">' + num + '</span><span>' + text + '</span>';
+          return d;
+        }
+
+        document.querySelectorAll(".station").forEach(function(st){
+          var n = +st.getAttribute("data-station");
+          var head = st.querySelector(".sec-head");
+          var body = st.querySelector(".station-body");
+          var gate = st.querySelector(".gate");
+          /* مقدمة المحطة: وسم المنطقة + سطر الموقع في الرحلة */
+          if (head) {
+            var tag = document.createElement("span");
+            tag.className = "zone-tag";
+            tag.textContent = "مقدمة المحطة";
+            head.insertBefore(tag, head.firstChild);
+            var pos = document.createElement("p");
+            pos.className = "st-pos";
+            var prev = n > 1 ? STN[n - 2] : null;
+            var next = n < 10 ? STN[n] : null;
+            pos.innerHTML = "موقعها في الرحلة: <b>المحطة " + ar(n) + " من " + ar(10) + "</b>" +
+              (prev ? " · قبلها: " + prev : " · نقطة انطلاق الرحلة") +
+              (next ? " · بعدها: " + next : " · محطة الوصول الأخيرة");
+            var goals = head.querySelector(".goals");
+            if (goals) head.insertBefore(pos, goals); else head.appendChild(pos);
+          }
+          /* فهرس المحطة الثابت */
+          var ix = document.createElement("nav");
+          ix.className = "st-index";
+          ix.setAttribute("aria-label", "فهرس المحطة " + ar(n));
+          var links = '<span class="ix-t">في هذه المحطة:</span>' +
+            '<a href="#st' + n + '">المقدمة</a>' +
+            '<a href="#z' + n + '-ctx">السياق التاريخي</a>' +
+            '<a href="#z' + n + '-text">النص الأصلي</a>' +
+            '<a href="#z' + n + '-understand">فهم وتفسير</a>';
+          if (n === 4 || n === 5 || n === 6 || n === 8) links += '<a href="#z' + n + '-lab">تجربة تفاعلية</a>';
+          links += '<a href="#z' + n + '-mem">ما يجب حفظه</a>';
+          if (gate) links += '<a href="#z' + n + '-gate">اختبر نفسك · البوابة</a>';
+          ix.innerHTML = links;
+          if (head && head.parentNode) head.parentNode.insertBefore(ix, head.nextSibling);
+          /* مناطق جسم المحطة: سياق تاريخي، ثم النص الأصلي كما هو، ثم فهم وتفسير */
+          if (body) {
+            var cur = body.querySelector(".curiosity");
+            var zh = zoneHead("z" + n + "-text", "النص", "النص الأصلي كما هو");
+            if (cur && cur.parentNode === body) body.insertBefore(zh, cur.nextSibling);
+            else body.insertBefore(zh, body.firstChild);
+            /* السياق التاريخي: القصة البشرية تُنقل إلى منطقتها المستقلة قبل النص */
+            var story = cur ? cur.querySelector(".story") : null;
+            if (story) {
+              body.insertBefore(zoneHead("z" + n + "-ctx", "سياق", "السياق التاريخي · القصة البشرية قبل النظرية"), zh);
+              body.insertBefore(story, zh);
+              story.style.marginBottom = "1.2rem";
+            }
+            /* فهم وتفسير: فاصل قبل أقسام الأمثلة والتطبيقات والمقارنات في كل محطة */
+            var UND = { 1:"مثال تمهيدي", 3:"لماذا لا نسمّيه علمًا", 4:"نماذج تطبيقية من دراستهم", 5:"العلاقات التركيبية والترابطية: مثال تطبيقي", 6:"الوظيفة تحكم النظام", 7:"أين المعنى؟", 8:"الكفاءة عند تشومسكي", 9:"بهذه المحطة تكتمل", 10:"ماذا يعني هذا كله لبرنامج الإعراب" };
+            var undZh = zoneHead("z" + n + "-understand", "فهم", "فهم وتفسير · أمثلة وتطبيقات ومقارنات");
+            var uEl = null;
+            if (n === 2) {
+              var c2 = findAnchor("st2", ".card", "الأنموذج الفيزيائي");
+              if (c2) uEl = c2.parentNode;
+            } else if (UND[n]) {
+              uEl = findAnchor("st" + n, "h3, p", UND[n]);
+            }
+            if (uEl && uEl.parentNode) uEl.parentNode.insertBefore(undZh, uEl);
+            else body.appendChild(undZh);
+            /* منطقة ما يجب حفظه — آخر جسم المحطة */
+            body.appendChild(zoneHead("z" + n + "-mem", "حفظ", "ما يجب حفظه من هذه المحطة"));
+            var mem = document.createElement("div");
+            mem.className = "memorize";
+            mem.innerHTML = "<ul>" + (MEMORIZE[n] || []).map(function(it){ return "<li>" + it + "</li>"; }).join("") + "</ul>";
+            body.appendChild(mem);
+          }
+          /* منطقة اختبر نفسك وبوابة الانتقال */
+          if (gate && gate.parentNode) {
+            gate.parentNode.insertBefore(zoneHead("z" + n + "-gate", "بوابة", "اختبر نفسك · بوابة الانتقال إلى المحطة التالية", "zone-gate"), gate);
+          }
+        });
+
+        /* ---------- تجارب المفاهيم ---------- */
+        function labShell(id, title, cap){
+          var wrap = document.createElement("div");
+          var zh = zoneHead(id, "تجربة", "تجربة تفاعلية · جرّب بنفسك");
+          wrap.appendChild(zh);
+          var lab = document.createElement("div");
+          lab.className = "lab";
+          lab.innerHTML = "<h4>" + title + "</h4><p class='lab-cap'>" + cap + "</p>";
+          wrap.appendChild(lab);
+          return { wrap: wrap, lab: lab };
+        }
+        function labOut(lab){
+          var out = document.createElement("div");
+          out.className = "lab-out";
+          out.textContent = "اختر عنصرًا بالأعلى لترى نتيجته هنا.";
+          lab.appendChild(out);
+          return out;
+        }
+        function labBtns(lab, items, onPick){
+          var row = document.createElement("div");
+          row.className = "lab-btns";
+          var out = null;
+          items.forEach(function(it, i){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lab-btn";
+            b.innerHTML = it.label;
+            b.addEventListener("click", function(){
+              row.querySelectorAll(".lab-btn").forEach(function(x){ x.classList.remove("on"); });
+              b.classList.add("on");
+              if (!out) out = labOut(lab);
+              out.innerHTML = it.html;
+              if (onPick) onPick(i);
+            });
+            row.appendChild(b);
+          });
+          lab.appendChild(row);
+          return row;
+        }
+        function findAnchor(stationId, selector, needle){
+          var st = document.getElementById(stationId);
+          if (!st) return null;
+          var els = st.querySelectorAll(selector);
+          for (var i = 0; i < els.length; i++) {
+            if (els[i].textContent.indexOf(needle) !== -1) return els[i];
+          }
+          return null;
+        }
+
+        /* قانون غريم — المحطة ٤ */
+        (function(){
+          var anchor = findAnchor("st4", "h3", "النحاة الجدد: الاستثناء له قانون");
+          if (!anchor) return;
+          var built = labShell("z4-lab", "قانون غريم: اختر كلمة لاتينية وجرّب التحول",
+            "القانون يصف تحول الصوامت الهندوأوروبية في الجرمانية: المهموسة تصير احتكاكية، والمجهورة تصير مهموسة. اختر كلمة ولاحظ الصوت المتحول ونتيجته:");
+          labBtns(built.lab, [
+            { label: "<span class='lat'>pes</span> (قدم)", html: "<span class='big'><span class='lat'>pes → foot</span></span><br>الصوت <b><span class='lat'>p</span></b> مهموس، فتحوّل إلى الاحتكاكي <b><span class='lat'>f</span></b> — وهي المطابقة نفسها في <span class='lat'>pater / father</span>." },
+            { label: "<span class='lat'>tres</span> (ثلاثة)", html: "<span class='big'><span class='lat'>tres → three</span></span><br>الصوت <b><span class='lat'>t</span></b> مهموس، فتحوّل إلى الاحتكاكي <b><span class='lat'>th (þ)</span></b>." },
+            { label: "<span class='lat'>cornu</span> (قرن)", html: "<span class='big'><span class='lat'>cornu → horn</span></span><br>الصوت <b><span class='lat'>k</span></b> (في c) مهموس، فتحوّل إلى الاحتكاكي <b><span class='lat'>h</span></b>." },
+            { label: "<span class='lat'>duo</span> (اثنان)", html: "<span class='big'><span class='lat'>duo → two</span></span><br>الصوت <b><span class='lat'>d</span></b> مجهور، فتحوّل إلى المهموس <b><span class='lat'>t</span></b>." },
+            { label: "<span class='lat'>genu</span> (ركبة)", html: "<span class='big'><span class='lat'>genu → knee</span></span><br>الصوت <b><span class='lat'>g</span></b> مجهور، فتحوّل إلى المهموس <b><span class='lat'>k</span></b>." }
+          ]);
+          anchor.parentNode.insertBefore(built.wrap, anchor);
+        })();
+
+        /* علامة سوسير — المحطة ٥ */
+        (function(){
+          var anchor = findAnchor("st5", "p", "وللاعتباطية دقائق");
+          if (!anchor) return;
+          var built = labShell("z5-lab", "العلامة اللغوية: اضغط على الدال أو المدلول",
+            "العلامة عند سوسير وجهان متلازمان كوجهي الورقة الواحدة. اضغط على أيٍّ منهما لترى لماذا لا يوجد أحدهما دون الآخر:");
+          var halves = document.createElement("div");
+          halves.className = "sign-halves";
+          halves.innerHTML =
+            '<button type="button" class="sign-half" data-half><span class="sh-t">الدال</span><span class="sh-s">الصورة السمعية: صوت «كلب» وأثره النفسي</span></button>' +
+            '<button type="button" class="sign-half" data-half><span class="sh-t">المدلول</span><span class="sh-s">التصور الذهني: صورة الحيوان في الذهن</span></button>';
+          built.lab.appendChild(halves);
+          var out = labOut(built.lab);
+          halves.querySelectorAll("[data-half]").forEach(function(h){
+            h.addEventListener("click", function(){
+              halves.querySelectorAll("[data-half]").forEach(function(x){ x.classList.add("lit"); });
+              out.innerHTML = "أضأتَ الوجهين معًا — وهذا هو الدرس: <b>لا دال بلا مدلول ولا مدلول بلا دال</b>؛ فالصوت وحده ضجيج، والتصور وحده لا يُتداول. والرابط بينهما <b>اعتباطي</b>: لا رابط طبيعي يفرض أن يدلّ هذا الصوت على هذا المعنى — بدليل <span class='lat'>sister / soeur /</span> أخت للمعنى نفسه — وقيمة العلامة كلها من موضعها في النظام.";
+            });
+          });
+          anchor.parentNode.insertBefore(built.wrap, anchor);
+        })();
+
+        /* وظائف ياكبسون — المحطة ٦ */
+        (function(){
+          var anchor = findAnchor("st6", "h3", "روافد وامتدادات");
+          if (!anchor) return;
+          var built = labShell("z6-lab", "وظائف ياكبسون الست: اختر عنصر الاتصال",
+            "عند ياكبسون (1960) لكل عنصر في عملية الاتصال وظيفة لغوية تهيمن حين يتركز الكلام عليه. اختر عنصرًا لترى وظيفته ومثالها من المحاضرات:");
+          labBtns(built.lab, [
+            { label: "السياق (المرجع)", html: "<b>الوظيفة المرجعية</b> — الإحالة إلى العالم والأشياء التي يدور حولها الكلام.<br>مثال المحاضرات: «الجو بارد اليوم»." },
+            { label: "المرسِل", html: "<b>الوظيفة الانفعالية</b> — التعبير عن موقف المتكلم وانفعاله.<br>مثال المحاضرات: «آه، ما أبرده!»" },
+            { label: "المتلقي", html: "<b>الوظيفة الإفهامية</b> — التأثير في السامع: النداء والأمر والطلب.<br>مثال المحاضرات: «أغلق النافذة»." },
+            { label: "قناة الاتصال", html: "<b>الوظيفة الانتباهية</b> — فتح القناة وإبقاؤها والتحقق من سير الاتصال.<br>مثال المحاضرات: «ألو، هل تسمعني؟»" },
+            { label: "الشفرة", html: "<b>الوظيفة ما وراء اللغوية</b> — الكلام عن اللغة نفسها: شرح كلمة أو التأكد من فهمها.<br>مثال المحاضرات: «ماذا تعني كلمة العولمة؟»" },
+            { label: "الرسالة نفسها", html: "<b>الوظيفة الشعرية</b> — العناية بشكل الرسالة لذاته، وهي ميدان الأدب والشعر.<br>مثال المحاضرات: «من جدّ وجد، ومن زرع حصد»." }
+          ]);
+          anchor.parentNode.insertBefore(built.wrap, anchor);
+        })();
+
+        /* البنية العميقة والسطحية — المحطة ٨ */
+        (function(){
+          var anchor = findAnchor("st8", "blockquote", "مثال المستند على البنية العميقة");
+          if (!anchor) return;
+          var built = labShell("z8-lab", "البنية العميقة والسطحية: طبّق التحويل بنفسك",
+            "مثال المستند: جملتان مختلفتان على السطح، وبنية عميقة واحدة. بدّل بين الصورتين ولاحظ ما الذي يتغيّر وما الذي يثبت:");
+          labBtns(built.lab, [
+            { label: "«ضرب زيدٌ عمرًا» — مبني للمعلوم", html: "<span class='big'>البنية السطحية: زيدٌ فاعل مرفوع، وعمرًا مفعول منصوب.</span><br><b>البنية العميقة:</b> الضارب = زيد، والمضروب = عمرو — العلاقات المعنوية الأساسية." },
+            { label: "«ضُرب عمرٌو» — مبني للمجهول", html: "<span class='big'>البنية السطحية: تغيّرت الصيغة والترتيب، وصار عمرو نائب فاعل.</span><br><b>البنية العميقة: لم تتغيّر</b> — الضارب زيد والمضروب عمرو في الجملتين؛ الذي ربط السطحيتين بالعميقة الواحدة هو <b>قاعدة التحويل</b>." }
+          ]);
+          anchor.parentNode.insertBefore(built.wrap, anchor.nextSibling);
+        })();
+      })();
+    </script>
+
+
   </body>
 </html>
