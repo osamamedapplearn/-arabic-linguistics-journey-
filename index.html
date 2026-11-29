@@ -56,7 +56,10 @@
         position:sticky;top:0;z-index:50;
         background:rgba(29,19,14,.92);backdrop-filter:blur(10px);
         border-bottom:1px solid var(--line);
+        transition:transform .35s ease;
+        will-change:transform;
       }
+      header.nav.nav-hidden{transform:translateY(-110%)}
       .nav-in{max-width:1180px;margin:0 auto;padding:.5rem 1.1rem;display:flex;align-items:center;gap:1rem}
       .brand{font-family:var(--serif);font-weight:700;font-size:1.08rem;color:var(--gold);white-space:nowrap;text-decoration:none}
       .prog{margin-inline-start:auto;display:flex;align-items:center;gap:.65rem;min-width:0}
@@ -281,6 +284,7 @@
         .rv{opacity:1;transform:none;transition:none}
         .card:hover,.jnode:hover,.next-btn:hover,.start-btn:hover{transform:none}
         .prog .fill{transition:none}
+        header.nav{transition:none}
       }
     </style>
   </head>
@@ -1378,6 +1382,36 @@
         }
 
         applyStates();
+
+        /* ---------- إخفاء الشريط العلوي عند التمرير لأسفل ---------- */
+        (function(){
+          var header = document.querySelector("header.nav");
+          if (!header) return;
+          var lastY = window.scrollY || 0;
+          var ticking = false;
+          function update(){
+            var y = window.scrollY || 0;
+            var delta = y - lastY;
+            // دائمًا ظاهر في أعلى الصفحة
+            if (y <= 8) {
+              header.classList.remove("nav-hidden");
+            } else if (delta > 6 && y > 90) {
+              // تمرير لأسفل: إخفاء
+              header.classList.add("nav-hidden");
+            } else if (delta < -4) {
+              // تمرير لأعلى: إظهار
+              header.classList.remove("nav-hidden");
+            }
+            lastY = y;
+            ticking = false;
+          }
+          window.addEventListener("scroll", function(){
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(update);
+            }
+          }, { passive: true });
+        })();
 
         /* ---------- ظهور العناصر عند التمرير ---------- */
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
