@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="icon" href="data:," />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_EG" />
@@ -347,12 +348,13 @@
       @media (prefers-reduced-motion: reduce){ .sc-btn:hover{transform:none} }
 
       /* ---------- الحركة ---------- */
-      .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
-      .rv.in{opacity:1;transform:none}
+      /* الإخفاء الابتدائي مشروط بعمل الجافاسكربت (html.js): إن تعطّل أي سكربت يبقى المحتوى ظاهرًا */
+      html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+      html.js .rv.in{opacity:1;transform:none}
       .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
-        .rv{opacity:1;transform:none;transition:none}
+        html.js .rv{opacity:1;transform:none;transition:none}
         .card:hover,.jnode:hover,.next-btn:hover,.start-btn:hover{transform:none}
         .prog .fill{transition:none}
         header.nav{transition:none}
@@ -1849,18 +1851,45 @@
         })();
 
         /* ---------- ظهور العناصر عند التمرير ---------- */
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var els = document.querySelectorAll(".rv");
-        if (reduce || !("IntersectionObserver" in window)) {
-          els.forEach(function(e){ e.classList.add("in"); });
-        } else {
+        (function(){
+          var rvEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+          if (!rvEls.length) return;
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function show(e){ e.classList.add("in"); }
+          if (reduce || !("IntersectionObserver" in window)) {
+            rvEls.forEach(show);
+            return;
+          }
           var io = new IntersectionObserver(function(entries){
             entries.forEach(function(en){
-              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+              if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
             });
-          }, { threshold: .1, rootMargin: "0px 0px -5% 0px" });
-          els.forEach(function(e){ io.observe(e); });
-        }
+          }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+          rvEls.forEach(function(e){ io.observe(e); });
+          /* شبكة أمان: مسح عند التمرير وتغيّر الحجم وبعد التحميل —
+             أي عنصر دخل نطاق العرض (أو تجاوزه التمرير) يُظهَر فورًا،
+             حتى لا يبقى أي محتوى مخفيًا إن تأخّر المراقب أو فاته عنصر */
+          var sweepQueued = false;
+          function sweep(){
+            sweepQueued = false;
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            rvEls.forEach(function(e){
+              if (e.classList.contains("in")) return;
+              var r = e.getBoundingClientRect();
+              if (r.bottom < 0 || r.top < vh + 60) { show(e); io.unobserve(e); }
+            });
+          }
+          function queueSweep(){
+            if (sweepQueued) return;
+            sweepQueued = true;
+            window.requestAnimationFrame(sweep);
+          }
+          window.addEventListener("scroll", queueSweep, { passive: true });
+          window.addEventListener("resize", queueSweep);
+          window.addEventListener("load", queueSweep);
+          queueSweep();
+          window.setTimeout(queueSweep, 1200);
+        })();
       })();
     </script>
   </body>
