@@ -419,14 +419,17 @@
       .zone-tag{display:inline-block;font-size:.74rem;font-weight:700;color:var(--espresso);background:var(--amber);border-radius:4px;padding:.12rem .65rem;margin-bottom:.6rem}
       .st-pos{color:var(--beige);font-size:.88rem;margin:.55rem 0 0}
       .st-pos b{color:var(--amber)}
-      .st-index{position:sticky;top:4.3rem;z-index:6;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;
-        background:rgba(29,19,14,.94);border:1px solid var(--line);border-radius:14px;padding:.45rem .6rem;margin-top:1.3rem;backdrop-filter:blur(8px)}
+      /* الفهرس يجلس في موضعه الطبيعي داخل تدفّق المحطة بعد مقدمتها مباشرة —
+         كان position:sticky داخل قسم المحطة الطويل فيلتصق بأعلى الشاشة طوال
+         التمرير ويطفو فوق النصوص، فأُلغي الالتصاق نهائيًا */
+      .st-index{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;
+        background:rgba(29,19,14,.94);border:1px solid var(--line);border-radius:14px;padding:.45rem .6rem;margin-top:1.3rem}
       .st-index .ix-t{font-size:.78rem;color:var(--amber);font-weight:700;margin-inline-end:.2rem}
       .st-index a{font-size:.82rem;color:var(--beige);text-decoration:none;border:1px solid var(--wood);border-radius:999px;padding:.22rem .8rem;transition:all .25s}
       .st-index a:hover{color:var(--amber);border-color:var(--amber)}
       .station.locked .st-index{display:none}
       .zone-head{display:flex;align-items:center;gap:.85rem;margin:2.4rem 0 .6rem;color:var(--amber);
-        font-family:var(--serif);font-weight:700;font-size:1.22rem}
+        font-family:var(--serif);font-weight:700;font-size:1.22rem;scroll-margin-top:5.2rem}
       .zone-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
       .zone-head .zn{font-family:var(--sans);font-size:.72rem;font-weight:700;color:var(--espresso);background:var(--gold);border-radius:4px;padding:.12rem .55rem;flex:none}
       .station.locked .zone-gate{display:none}
@@ -462,6 +465,10 @@
         .nav-in{flex-wrap:wrap;row-gap:.25rem}
         .prog{flex-wrap:wrap;row-gap:.25rem}
         .prog a.maplink{padding:.2rem .6rem;font-size:.78rem}
+        /* الشريط العلوي يلتفّ على سطرين في الشاشات الضيقة فيطول — هامش تمرير أكبر لأهداف الروابط */
+        .station{scroll-margin-top:6.6rem}
+        .zone-head{scroll-margin-top:6.6rem}
+        #schools,.jmap-wrap{scroll-margin-top:6.6rem}
       }
     </style>
   </head>
@@ -2174,6 +2181,13 @@
           ev.preventDefault();
           setAxis("schools", true);
         });
+        /* رابط «خريطة الرحلة» في الشريط: هدفه مخفي أثناء محور المدارس،
+           فيبدّل المحور أولًا ثم يمرّر إليه — وإلا بدا الرابط معطّلًا */
+        var navMap = document.querySelector('.maplink[href="#jmap"]');
+        if (navMap) navMap.addEventListener("click", function(ev){
+          ev.preventDefault();
+          setAxis("journey", true);
+        });
 
         function goStation(n){
           setAxis("journey", false);
@@ -2270,6 +2284,10 @@
         }
         fillSelect(cmpA, axState.cmpA);
         fillSelect(cmpB, axState.cmpB);
+        /* مزامنة الحالة مع القيمة الفعلية في القائمتين: قيمة محفوظة قديمة
+           لا تطابق أي مدرسة كانت ستترك القائمة فارغة والمقارنة بلا أعمدة */
+        if (cmpA && cmpA.value) axState.cmpA = cmpA.value;
+        if (cmpB && cmpB.value) axState.cmpB = cmpB.value;
         if (cmpA) cmpA.addEventListener("change", function(){ axState.cmpA = cmpA.value; saveAxis(); renderCompare(); });
         if (cmpB) cmpB.addEventListener("change", function(){ axState.cmpB = cmpB.value; saveAxis(); renderCompare(); });
         renderCompare();
