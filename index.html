@@ -351,13 +351,16 @@
       @media (prefers-reduced-motion: reduce){ .sc-btn:hover{transform:none} }
 
       /* ---------- الحركة ---------- */
-      /* الإخفاء الابتدائي مشروط بعمل الجافاسكربت (html.js): إن تعطّل أي سكربت يبقى المحتوى ظاهرًا */
-      html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
-      html.js .rv.in{opacity:1;transform:none}
-      .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+      /* المحتوى ظاهر دائمًا افتراضيًا: لا يوجد أي إخفاء ابتدائي في CSS إطلاقًا،
+         فلا تعتمد رؤية أي محتوى دراسي على جافاسكربت أو مراقب تمرير.
+         حركة الدخول تحسين تدريجي فقط: أنيميشن لحظي يُشغَّل عند إضافة .in،
+         فإن تعطّل أي سكربت أو غاب المراقب يبقى كل محتوى ظاهرًا كما هو */
+      @keyframes rvIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+      .rv.in{animation:rvIn .7s cubic-bezier(.22,.8,.3,1) both}
+      .rv.d1.in{animation-delay:.08s}.rv.d2.in{animation-delay:.16s}.rv.d3.in{animation-delay:.24s}
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
-        html.js .rv{opacity:1;transform:none;transition:none}
+        .rv.in{animation:none}
         .card:hover,.jnode:hover,.next-btn:hover,.start-btn:hover{transform:none}
         header.nav{transition:none}
       }
@@ -2007,7 +2010,9 @@
           }, { passive: true });
         })();
 
-        /* ---------- ظهور العناصر عند التمرير ---------- */
+        /* ---------- حركة دخول العناصر عند التمرير (تحسين تجميلي فقط) ----------
+           المحتوى ظاهر افتراضيًا بلا أي إخفاء؛ إضافة .in تُشغّل أنيميشن الدخول
+           لحظيًا فحسب. إن تعطّل هذا الكود كله يبقى كل محتوى ظاهرًا كما هو */
         (function(){
           var rvEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
           if (!rvEls.length) return;
@@ -2023,9 +2028,8 @@
             });
           }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
           rvEls.forEach(function(e){ io.observe(e); });
-          /* شبكة أمان: مسح عند التمرير وتغيّر الحجم وبعد التحميل —
-             أي عنصر دخل نطاق العرض (أو تجاوزه التمرير) يُظهَر فورًا،
-             حتى لا يبقى أي محتوى مخفيًا إن تأخّر المراقب أو فاته عنصر */
+          /* مسح تكميلي عند التمرير وتغيّر الحجم وبعد التحميل: أي عنصر دخل
+             نطاق العرض تُشغَّل حركته فورًا دون انتظار المراقب وحده */
           var sweepQueued = false;
           function sweep(){
             sweepQueued = false;
